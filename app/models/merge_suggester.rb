@@ -163,8 +163,8 @@ class MergeSuggester
   # because credentials are deliberate per-environment configuration and an exported variable is whatever
   # the developer happened to have in their shell.
   #
-  # 1. `api_key:` sends `x-api-key` — the first-party API's own scheme.
-  # 2. `auth_token:` sends a bare `Authorization: Bearer` — what DigitalOcean and other gateways want.
+  # 1. `api_key:` is for a first-party API key.
+  # 2. `auth_token:` is for a gateway token, sent as a bare `Authorization: Bearer` — what DigitalOcean and other gateways want.
   # 3. `CLAUDE_CODE_OAUTH_TOKEN` is the Claude Code CLI's credential, and needs more than a bearer header:
   #    an OAuth token is only accepted alongside `anthropic-beta: oauth-2025-04-20`.  The SDK attaches that
   #    header on exactly one path — where the credential is an access-token *provider* rather than a bare

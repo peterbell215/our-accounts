@@ -207,7 +207,7 @@ describe MergeSuggester, type: :model do
     # state of a machine that both develops this and deploys it.
     before { with_env }
 
-    # The first-party API wants x-api-key, which is what `api_key:` sends, and its own default host.
+    # A first-party key goes in as `api_key:`, and keeps the SDK's own default host.
     it 'sends a key as api_key, with no base_url of its own' do
       with_env(oauth: nil)
       with_credentials(api_key: "sk-ant-test")

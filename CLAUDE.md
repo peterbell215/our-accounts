@@ -48,7 +48,7 @@ see **the same** accounts, transactions and categories. That is authentication w
 table carries an owner, no query carries a scope, and `users` and `sessions` are the only two tables that
 are not about money.
 
-Rails 8.1 / Ruby 4.0.6, Hotwire (Turbo + Stimulus) with importmap, Propshaft, Pure-CSS (installed via
+Rails 8.1 / Ruby 4.1.0, Hotwire (Turbo + Stimulus) with importmap, Propshaft, Pure-CSS (installed via
 yarn into `node_modules`, which is added to the asset path in `config/initializers/assets.rb`). No JS
 build step — do not introduce one.
 
@@ -155,9 +155,10 @@ is the filesystem rather than git, so gitignoring them is not enough on its own 
 therefore has no source files to seed from, which is intended: it got its data by having a database
 copied into place, not by seeding. See **Deployment** in `design_docs/architecture.md`.
 
-Ruby is managed by rvm; `.ruby-version` selects `ruby-4.0.6`. Note that on Ruby 4.0 the `rack` gem must be
+Ruby is managed by mise; `.ruby-version` names `ruby-4.1.0`, which the Gemfile and CI read, and the
+`Dockerfile`'s `RUBY_VERSION` has to be changed with it. Note that on Ruby 4 the `rack` gem must be
 >= 3.2 — 3.1.x requires `cgi/cookie`, which Ruby 4 removed — and RuboCop must be >= ~1.89 to recognise
-`4.0` in `.ruby-version`. Both are pinned accordingly in `Gemfile.lock`.
+`4.x` in `.ruby-version`. Both are pinned accordingly in `Gemfile.lock`.
 
 CI (`.github/workflows/ci.yml`) runs brakeman, importmap audit, rubocop and the full RSpec suite. The
 `test` job runs the system specs headless against the Chrome the runner image already ships — it only
@@ -170,7 +171,9 @@ Screenshots from failures are uploaded as a build artifact.
 published, whatever it finds. A brakeman release on its own is enough to turn CI red until the gem is
 bumped — that is a tooling problem, not a finding.
 
-System specs use Capybara and need a real Chrome. The driver is `:selenium_chrome` locally so a failing
+System specs use Capybara and need a real Chrome. Capybara is pinned to an unreleased upstream commit,
+because 3.40.0 cannot reset Chrome 158 or later between examples; go back to a released version once one
+includes the fix. The driver is `:selenium_chrome` locally so a failing
 spec can be watched, and `:selenium_chrome_headless` when `ENV["CI"]` is set.
 
 ## Architecture
@@ -608,7 +611,7 @@ Turbo Streams and there is no `edit` route.
   signs in with the Claude Code CLI and production goes through a third-party service. Three ways in, tried
   in that order, with configured credentials beating the ambient environment:
 
-  1. `anthropic.api_key` in the credentials — sent as `x-api-key`. Unused under the current policy.
+  1. `anthropic.api_key` in the credentials — a first-party key. Unused under the current policy.
   2. `anthropic.auth_token`, with `base_url` and `model` — a bare `Authorization: Bearer`, which is what
      DigitalOcean and other Messages-API gateways want. This is the production path.
   3. `CLAUDE_CODE_OAUTH_TOKEN` in the environment, written by `claude setup-token` — the development path.

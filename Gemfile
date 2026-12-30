@@ -81,7 +81,9 @@ end
 
 group :test do
   gem "rspec-rails", "~> 8.0"
-  gem "capybara", "~> 3.40"
+  # Pinned to the upstream fix for Chrome 158+, which rejects the "*" origin that 3.40.0 passes when it
+  # resets the browser between system specs.  Return to a released version once one includes it.
+  gem "capybara", github: "teamcapybara/capybara", ref: "2171fc39b8"
   gem "selenium-webdriver"
 
   # Use FactoryBot to generate test data
