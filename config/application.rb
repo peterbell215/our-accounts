@@ -23,6 +23,10 @@ module OurAccounts
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
+    # Nothing here uses Active Storage, so there is no image processor to install.  Without saying so,
+    # Rails warns at boot that the image_processing gem is missing.
+    config.active_storage.variant_processor = :disabled
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

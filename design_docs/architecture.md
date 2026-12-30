@@ -15,7 +15,7 @@ adequate for a few thousand transactions a year and keeps the whole thing to a d
 copied — and is exactly why the copying is worth thinking about, which the authentication section below
 does.
 
-Rails 8.1 on Ruby 4.0.6, Hotwire (Turbo and Stimulus) over importmap, Propshaft, and Pure-CSS installed
+Rails 8.1 on Ruby 4.1.0, Hotwire (Turbo and Stimulus) over importmap, Propshaft, and Pure-CSS installed
 through yarn. There is deliberately no JavaScript build step; assets are served as written.
 
 ---
@@ -204,7 +204,7 @@ export.
 
 **The OAuth token cannot be passed as a bearer token, which is the trap here.** An OAuth token is only
 accepted alongside `anthropic-beta: oauth-2025-04-20`, and the SDK attaches that header on exactly one of
-its three auth paths: not `api_key` (which sends `x-api-key`), not `auth_token` (a bare bearer), but the
+its three auth paths: not `api_key` (which is for first-party keys), not `auth_token` (a bare bearer), but the
 token-cache path, taken when the credential is an access-token *provider*. So the CLI's token is wrapped in
 `Anthropic::Credentials::StaticToken`, whose whole job is to satisfy that protocol with a fixed value.
 Handed to `auth_token:` instead it would go out as a bearer with no beta header and come back 401 — a

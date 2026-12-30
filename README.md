@@ -43,7 +43,7 @@ rented machine, backed up continuously — see [Putting it on a server](#putting
 
 You need:
 
-- **Ruby 4.0.6.** Managed by rvm; `.ruby-version` selects it. If your shell is on a different Ruby the
+- **Ruby 4.1.0.** Installed with mise (`mise install ruby@4.1.0`); `.ruby-version` names it. If your shell is on a different Ruby the
   application refuses to start with a clear message rather than failing obscurely.
 - **yarn**, for the one CSS package the interface uses.
 - **Google Chrome**, only if you intend to run the test suite.
@@ -846,8 +846,8 @@ instead, follow the steps above in order.
 
 ## When something goes wrong
 
-**"Your Ruby version is 4.0.0, but your Gemfile specified 4.0.6"**
-Your shell is on the wrong Ruby. Run `rvm use ruby-4.0.6`. If it keeps happening in new terminals,
+**"Your Ruby version is 4.0.0, but your Gemfile specified 4.1.0"**
+Your shell is on the wrong Ruby. Run `mise use -g ruby@4.1.0`, and check that your shell activates mise. If it keeps happening in new terminals,
 something long-running — your editor, or the desktop session — is passing an old environment down to
 them; restarting it, or logging out and back in, fixes it.
 
